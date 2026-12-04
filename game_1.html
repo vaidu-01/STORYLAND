@@ -1,108 +1,149 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Whack-a-Mole!</title>
-    <link rel="stylesheet" href="button.css">
-    <style> 
-    body {
-    font-family: 'Arial', sans-serif;
-    background-color: #f0f8ff;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-    margin: 0;
-}
-
-.game-container {
-    text-align: center;
-    background: white;
-    padding: 20px;
-    border-radius: 10px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-}
-
-h1 {
-    color: #ff6b6b;
-}
-
-.score, .time {
-    font-size: 1.5rem;
-    margin: 10px;
-}
-
-.grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-    margin: 20px auto;
-    max-width: 300px;
-}
-
-.hole {
-    width: 80px;
-    height: 80px;
-    background-color: #8b4513;
-    border-radius: 50%;
-    position: relative;
-    overflow: hidden;
-    cursor: pointer;
-}
-
-.hole::after {
-    content: '';
-    display: block;
-    width: 60px;
-    height: 60px;
-    background-color: #000;
-    border-radius: 50%;
-    position: absolute;
-    bottom: -50px;
-    left: 10px;
-    transition: all 0.3s ease;
-}
-
-.hole.active::after {
-    bottom: 10px;
-    background-color: #ff6b6b;
-}
-
-button {
-    padding: 10px 20px;
-    font-size: 1rem;
-    background-color: #4caf50;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: background-color 0.3s;
-}
-
-button:hover {
-    background-color: #45a049;
-}    
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sentence Master - Storyland</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: Arial, sans-serif; background:#2d0a31; color:white; min-height:100vh; padding:20px; }
+.top { display:flex; justify-content:space-between; align-items:center; max-width:600px; margin:0 auto 10px; }
+.top a { color:white; text-decoration:none; font-size:22px; }
+.top span { color:#7fffd4; font-weight:bold; }
+.progress { max-width:600px; margin:0 auto; height:8px; background:#444; border-radius:10px; overflow:hidden; }
+.progress div { height:100%; width:0%; background:#ff69b4; transition:width .3s; }
+.box { max-width:600px; margin:20px auto; background:#4b0f4d; border-radius:15px; padding:25px; text-align:center; min-height:380px; }
+h1 { font-size:22px; margin-bottom:5px; }
+p.sub { color:#ccc; margin-bottom:20px; }
+#answer { min-height:60px; background:rgba(255,255,255,.08); border-radius:10px; padding:10px; display:flex; flex-wrap:wrap; gap:8px; justify-content:center; align-items:center; margin-bottom:25px; }
+#words { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; }
+.word { border:none; padding:12px 18px; font-size:18px; font-weight:bold; border-radius:8px; color:white; cursor:pointer; }
+.word:nth-child(3n+1){ background:#ff4d6d; } .word:nth-child(3n+2){ background:#ff7b00; } .word:nth-child(3n){ background:#00c2a8; }
+.word.used { opacity:.2; pointer-events:none; }
+#check { margin-top:25px; width:100%; padding:14px; font-size:18px; font-weight:bold; background:#4CAF50; color:white; border:none; border-radius:10px; cursor:pointer; }
+#check:disabled { background:#777; }
+#result { display:none; margin-top:15px; padding:20px; background:#0b5a3a; border-radius:12px; }
+#result h2 { color:#7CFFB2; }
+.stars { font-size:32px; margin:10px 0; }
+#next { margin-top:15px; width:100%; padding:12px; font-size:18px; background:#fff3c4; border:none; border-radius:10px; cursor:pointer; font-weight:bold; }
+.hint { margin-top:12px; font-size:14px; color:#ffd1dc; }
+</style>
 </head>
 <body>
-    <a href="index.html" class="hyperlink-button">Home</a>
-<br>
-    <div class="game-container">
-        <h1 class="colored-heading">Just Kidding! No Solving Execises! Enjoy The Game! </h1>
-        <h1>Whack-a-Mole! 🐭</h1>
-        <div class="score">Score: <span id="score">0</span></div>
-        <div class="time">Time Left: <span id="time">30</span>s</div>
-        <div class="grid">
-            <div class="hole" id="1"></div>
-            <div class="hole" id="2"></div>
-            <div class="hole" id="3"></div>
-            <div class="hole" id="4"></div>
-            <div class="hole" id="5"></div>
-            <div class="hole" id="6"></div>
-        </div>
-        <button id="start-btn">Start Game</button>
-    </div>
-    <script src="game_1.js"></script>
+
+<div class="top">
+  <a href="index.html">✕</a>
+  <span>Beginner • Storyland</span>
+  <span>💡</span>
+</div>
+<div class="progress"><div id="bar"></div></div>
+
+<div class="box">
+  <h1>Build the sentence</h1>
+  <p class="sub">Tap the words in the correct order</p>
+
+  <div id="answer"></div>
+  <div id="words"></div>
+
+  <button id="check" disabled>Check</button>
+
+  <div id="result">
+    <h2>Correct! 🎉</h2>
+    <div class="stars">⭐ ⭐ ⭐</div>
+    <p id="fullSentence" style="font-size:20px;"></p>
+<button onclick="speakSentence()" style="margin-top:10px; padding:10px 16px; font-size:20px; border:none; border-radius:50%; cursor:pointer; background:white;">🔊</button>
+    <p id="stats" style="margin-top:10px;"></p>
+    <button id="next">Next →</button>
+  </div>
+  <p class="hint" id="hint"></p>
+</div>
+
+<script>
+const sentences = [
+  { text: "There's not much pollution", hint: "About a clean city" },
+  { text: "I live in a house", hint: "Beginner" },
+  { text: "The goose laid a golden egg", hint: "From The Goose story" },
+  { text: "The lion is the king of the forest", hint: "From The Lion story" },
+  { text: "The fox is very clever", hint: "From The Fox story" },
+  { text: "We love to read stories", hint: "About Storyland" },
+  { text: "The sun is shining today", hint: "About weather" }
+];
+
+let current = 0, mistakes = 0, startTime = Date.now(), picked = [];
+
+const answerEl = document.getElementById('answer');
+const wordsEl = document.getElementById('words');
+const checkBtn = document.getElementById('check');
+const resultEl = document.getElementById('result');
+const bar = document.getElementById('bar');
+
+function shuffle(a){ return a.sort(()=>Math.random()-0.5); }
+
+function loadSentence(){
+  picked = []; startTime = Date.now(); mistakes = 0;
+  answerEl.innerHTML = '<span style="color:#aaa">Tap words here...</span>';
+  resultEl.style.display = 'none';
+  checkBtn.disabled = true; checkBtn.textContent = 'Check';
+  const s = sentences[current];
+  document.getElementById('hint').textContent = 'Hint: ' + s.hint;
+  bar.style.width = (current / sentences.length * 100) + '%';
+  // split keeping There's as one word
+  const words = s.text.replace('.','').split(' ');
+  shuffle(words);
+  wordsEl.innerHTML = '';
+  words.forEach(w => {
+    const b = document.createElement('button');
+    b.className = 'word'; b.textContent = w;
+    b.onclick = () => {
+      if(answerEl.textContent.includes('Tap words')) answerEl.innerHTML='';
+      b.classList.add('used');
+      const span = document.createElement('button');
+      span.className='word'; span.textContent=w;
+      span.onclick = () => { span.remove(); b.classList.remove('used'); updateCheck(); };
+      answerEl.appendChild(span);
+      picked.push(w); updateCheck();
+    };
+    wordsEl.appendChild(b);
+  });
+}
+
+function updateCheck(){
+  checkBtn.disabled = picked.length === 0;
+}
+
+checkBtn.onclick = () => {
+  const mySentence = picked.join(' ');
+  const correct = sentences[current].text;
+  if(mySentence === correct){
+    const secs = Math.round((Date.now()-startTime)/1000);
+    document.getElementById('fullSentence').textContent = '“' + correct + '”';
+    document.getElementById('stats').innerHTML = `Time: ${secs} sec<br>Mistakes: ${mistakes}`;
+    resultEl.style.display = 'block';
+    checkBtn.disabled = true;
+  } else {
+    mistakes++;
+    alert('Not quite! Try again - tap a word on top to remove it.');
+  }
+};
+
+document.getElementById('next').onclick = () => {
+  current++;
+  if(current >= sentences.length){
+    alert('Amazing! You finished all sentences! 🎉');
+    current = 0;
+  }
+  loadSentence();
+};
+
+    function speakSentence(){
+  const text = sentences[current].text;
+  const speech = new SpeechSynthesisUtterance(text);
+  speech.lang = 'en-US';
+  speech.rate = 0.8;
+  window.speechSynthesis.speak(speech);
+}
+
+loadSentence();
+</script>
 </body>
 </html>
