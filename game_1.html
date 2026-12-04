@@ -112,8 +112,8 @@ function updateCheck(){
 }
 
 checkBtn.onclick = () => {
-  const mySentence = picked.join(' ');
- const correct = sentences[current].text.replace('.', '').trim();
+const mySentence = picked.join(' ').toLowerCase().replace(/’/g, "'").replace(/[.!?]/g, '').trim();
+const correct = sentences[current].text.toLowerCase().replace(/’/g, "'").replace(/[.!?]/g, '').trim();
   if(mySentence === correct){
     const secs = Math.round((Date.now()-startTime)/1000);
     document.getElementById('fullSentence').textContent = '“' + correct + '”';
