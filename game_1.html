@@ -99,7 +99,7 @@ function loadSentence(){
       b.classList.add('used');
       const span = document.createElement('button');
       span.className='word'; span.textContent=w;
-      span.onclick = () => { span.remove(); b.classList.remove('used'); updateCheck(); };
+      span.onclick = () => { span.remove(); b.classList.remove('used'); const i = picked.indexOf(w); if(i > -1) picked.splice(i, 1); updateCheck(); };
       answerEl.appendChild(span);
       picked.push(w); updateCheck();
     };
