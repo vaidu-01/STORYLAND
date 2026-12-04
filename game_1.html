@@ -9,7 +9,7 @@
 body { font-family: Arial, sans-serif; background:#2d0a31; color:white; min-height:100vh; padding:20px; }
 .top { display:flex; justify-content:space-between; align-items:center; max-width:600px; margin:0 auto 10px; }
 .top a { color:white; text-decoration:none; font-size:22px; }
-.top span { color:#7fffd4; font-weight:bold; }
+.top span { color:#7fffd4; font-weight:bold; } 
 .progress { max-width:600px; margin:0 auto; height:8px; background:#444; border-radius:10px; overflow:hidden; }
 .progress div { height:100%; width:0%; background:#ff69b4; transition:width .3s; }
 .box { max-width:600px; margin:20px auto; background:#4b0f4d; border-radius:15px; padding:25px; text-align:center; min-height:380px; }
@@ -113,7 +113,7 @@ function updateCheck(){
 
 checkBtn.onclick = () => {
   const mySentence = picked.join(' ');
-  const correct = sentences[current].text;
+ const correct = sentences[current].text.replace('.', '').trim();
   if(mySentence === correct){
     const secs = Math.round((Date.now()-startTime)/1000);
     document.getElementById('fullSentence').textContent = '“' + correct + '”';
